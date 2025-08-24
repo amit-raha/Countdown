@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Countdown Timer</title>
+</head>
+<body>
+    <h1 style="color: blue;">"Congratulations, Mr. Deputy Commissioner! 🎉 You truly deserve this. Your hard work and dedication are truly inspiring. Wishing you even greater success and happiness in the future. And of course, thank you in advance for the treat—we are already looking forward to celebrating with you! 😄🍽️🥂"</h1>
+
+    <h1 style="color: red;" id="countdown"></h1>
+
+  <script>
+    const targetDate = new Date("2025-10-26T23:59:59").getTime();
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "🎉 Time's up!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        `${days}Days ${hours}Hours ${minutes}Minutes ${seconds}Seconds`;
+    }, 1000);
+  </script>
+  <h2 style="color: orange;">Days to go!!</h2>
+ 
+</body>
+</html>
